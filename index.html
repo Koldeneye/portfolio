@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- YouTube needs this to play embedded videos (otherwise: Error 153) -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Marco Cambronero — Mechatronics Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Marco Cambronero, Mechatronics Engineering student at ITCR: automation, robotics, mechanical design and CAD/CAM projects.">
+
+<!-- Free Google Fonts. Delete these 3 lines to use system fonts instead. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. THEME — change colors and fonts here
+   ========================================================= */
+:root {
+  /* Colors taken from the CV: maroon band + blush bars */
+  --bg:        #ffffff;   /* page background            */
+  --surface:   #ffffff;   /* cards                      */
+  --text:      #1a1a1a;   /* main text                  */
+  --muted:     #555050;   /* secondary text             */
+  --line:      #ecdfdb;   /* borders                    */
+  --accent:    #80030c;   /* maroon: header, titles     */
+  --accent-dk: #5e0209;   /* darker maroon for hovers   */
+  --accent-bg: #e9dad4;   /* blush: sub-title bars, tags*/
+  --on-accent: #ffffff;   /* text on maroon             */
+  --radius:    12px;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Montserrat", var(--font-body);
+  --max:       1120px;    /* max page width             */
+}
+
+/* =========================================================
+   2. BASE LAYOUT (you rarely need to touch this)
+   ========================================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; letter-spacing: -0.01em; }
+
+/* Top navigation */
+nav { position: sticky; top: 0; z-index: 10; background: var(--accent); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+nav .brand { font-family: var(--font-head); font-weight: 800; color: var(--on-accent); white-space: nowrap; text-transform: uppercase; letter-spacing: .04em; }
+nav ul { display: flex; gap: 20px; list-style: none; overflow-x: auto; }
+nav ul a { color: rgba(255,255,255,.78); font-size: 14px; font-weight: 500; white-space: nowrap; }
+nav ul a:hover { color: #fff; text-decoration: none; }
+
+/* Hero */
+.hero { padding: 64px 0 64px; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 56px; border-bottom-left-radius: 0; }
+.hero .eyebrow { font-size: 15px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.9); margin-top: 14px; margin-bottom: 20px; }
+.hero h1 { font-size: clamp(38px, 7vw, 68px); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; line-height: 1.08; }
+.hero p.lead { font-size: 17px; font-weight: 600; color: #fff; max-width: 720px; margin-bottom: 32px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; border: 1px solid var(--accent); color: var(--accent); background: var(--surface); }
+.btn.primary { background: var(--accent); color: var(--on-accent); }
+/* Buttons sitting on the maroon band */
+.on-dark .btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.7); }
+.on-dark .btn.primary { background: #fff; color: var(--accent); border-color: #fff; }
+.btn:hover { text-decoration: none; opacity: .85; }
+.highlights { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.25); }
+.highlights div strong { display: block; font-family: var(--font-head); font-size: 22px; }
+.highlights div span { font-size: 14px; color: rgba(255,255,255,.8); }
+
+/* Sections */
+section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+.section-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.section-head h2 { font-size: 30px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .03em; }
+.section-head h2::before { content: "•"; margin-right: 12px; }
+.section-head p { color: var(--muted); max-width: 520px; }
+.num { font-family: var(--font-head); color: var(--muted); font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; letter-spacing: .08em; }
+
+/* Project cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+/* Media frame = slideshow of videos and pictures */
+.media { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #1a1012; overflow: hidden; cursor: zoom-in; }
+.media.vertical { aspect-ratio: 4 / 5; }
+.media .empty { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.6); font-size: 14px; cursor: default; }
+.media:has(.empty) { cursor: default; }
+.slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
+.slide.on { opacity: 1; z-index: 1; }
+.slide img, .slide video, .slide iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.slide img { object-fit: cover; }
+.slide video { object-fit: contain; background: #000; }
+.yt-note { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #fff; font-size: 14px; line-height: 1.5; background: #1a1012; }
+.media .shield { position: absolute; inset: 0; z-index: 2; }          /* catches clicks over YouTube frames */
+.media .zoom { position: absolute; top: 10px; right: 10px; z-index: 3; width: 32px; height: 32px; border-radius: 8px; background: rgba(0,0,0,.45); display: grid; place-items: center; pointer-events: none; opacity: .85; }
+.media:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.dots { position: absolute; left: 0; right: 0; bottom: 6px; z-index: 3; display: flex; justify-content: center; }
+.dots button { width: 22px; height: 22px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.dots button::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.5); box-shadow: 0 0 3px rgba(0,0,0,.5); }
+.dots button.on::after { background: #fff; }
+
+/* Enlarged view (opens when a frame is clicked) */
+.lb { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 60px 72px 28px; background: #160406; }
+.lb.open { display: flex; }
+.lb .stage { width: 100%; display: flex; justify-content: center; }
+.lb .media { width: min(1200px, 100%, calc((100vh - 160px) * 16 / 9)); border-radius: 10px; cursor: default; }
+.lb .media.vertical { aspect-ratio: 9 / 16; width: min(100%, calc((100vh - 160px) * 9 / 16)); }
+.lb .media .slide img { object-fit: contain; background: #000; }
+.lb .media .shield, .lb .media .zoom { display: none; }
+.lb .media .dots { top: 6px; bottom: auto; }
+.lb-cap { color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 17px; text-align: center; }
+.lb button.ctl { position: fixed; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; }
+.lb button.ctl:hover { background: rgba(255,255,255,.26); }
+.lb-x { top: 10px; right: 10px; }
+.lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+.lb.single .lb-prev, .lb.single .lb-next { display: none; }
+@media (max-width: 600px) {
+  .lb { padding: 60px 8px 84px; }
+  .lb-prev, .lb-next { top: auto !important; bottom: 16px; transform: none !important; }
+}
+.card .body { padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.card h3 { font-size: 19px; font-weight: 700; }
+.card p { color: var(--muted); font-size: 15px; }
+.badge { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--on-accent); background: var(--accent); padding: 3px 10px; border-radius: 999px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+.tag { font-size: 12px; font-weight: 600; color: var(--accent-dk); background: var(--accent-bg); padding: 3px 10px; border-radius: 999px; }
+.card .more { font-size: 14px; font-weight: 500; }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 22px 22px; overflow: hidden; }
+.skill h3 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--on-accent); background: var(--accent); margin: 0 -22px 16px; padding: 12px 22px; }
+.skill ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--muted); }
+
+/* Experience */
+.timeline { display: flex; flex-direction: column; }
+.job { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
+.job:first-child { border-top: 0; padding-top: 0; }
+.job .when { color: var(--accent); font-size: 14px; font-weight: 600; padding-top: 8px; }
+.job h3 { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; background: var(--accent-bg); padding: 8px 14px; margin-bottom: 8px; }
+.job .org { color: var(--accent); font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+.job ul { padding-left: 18px; color: var(--muted); font-size: 15px; }
+
+/* Contact / footer */
+.contact { text-align: center; padding: 80px 0; background: var(--accent); color: var(--on-accent); border-top-left-radius: 56px; }
+.contact h2 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; text-transform: uppercase; margin-bottom: 12px; }
+.contact p { color: rgba(255,255,255,.85); margin-bottom: 28px; }
+.contact .btns { justify-content: center; }
+footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,255,255,.75); background: var(--accent); }
+
+@media (max-width: 700px) {
+  .job { grid-template-columns: 1fr; gap: 4px; }
+  nav ul { gap: 14px; }
+  .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation: links are added automatically for each project section -->
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Marco Cambronero</a>
+    <ul id="nav-links"></ul>
+  </div>
+</nav>
+
+<!-- =========================================================
+     HERO — edit your intro text here
+     ========================================================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Marco Cambronero<br>Villalobos</h1>
+    <div class="eyebrow">Advanced Mechatronics Engineering Student · ITCR</div>
+    <p class="lead">Advanced mechatronics engineering student building automated systems, robots and machined parts, from the first CAD model to a working machine.</p>
+    <div class="btns on-dark">
+      <a class="btn primary" href="#automation">See my projects</a>
+      <a class="btn" href="mailto:marcoucr2@gmail.com">Email me</a>
+      <!-- Put your CV in the same folder, named cv.pdf -->
+      <a class="btn" href="cv.pdf" target="_blank">Download CV</a>
+    </div>
+    <div class="highlights">
+      <div><strong>2nd place</strong><span>National Automation Competition (Reto Bushido)</span></div>
+      <div><strong>SolidWorks CSWP</strong><span>Certified professional</span></div>
+      <div><strong>12-person team</strong><span>Led to a finished, manufactured project</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- Project sections are generated here from the PROJECTS list below -->
+<main id="project-sections"></main>
+
+<!-- =========================================================
+     SKILLS (taken from your CV — edit freely)
+     ========================================================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="num">Toolbox</span><h2>Skills</h2></div>
+    </div>
+    <div class="skills">
+      <div class="skill"><h3>Automation &amp; Manufacturing</h3><ul>
+        <li>Turning, milling &amp; CNC router</li>
+        <li>PLC programming: TIA Portal, Omron</li>
+        <li>Pneumatic &amp; electro-pneumatic systems</li>
+        <li>Sensor &amp; actuator monitoring</li>
+        <li>Basic industrial networks, OT / IT</li>
+      </ul></div>
+      <div class="skill"><h3>Design &amp; CAD/CAM</h3><ul>
+        <li>SolidWorks (CSWP), Fusion CAD/CAM</li>
+        <li>Inventor, AutoCAD</li>
+        <li>Structural simulation</li>
+        <li>Industrial, electrical &amp; floor plans</li>
+      </ul></div>
+      <div class="skill"><h3>Robotics &amp; Modeling</h3><ul>
+        <li>RobotStudio, RAPID</li>
+        <li>Simulink, Simscape Multibody</li>
+        <li>Robotics design</li>
+        <li>Industrial fluid dynamics</li>
+      </ul></div>
+      <div class="skill"><h3>Electronics &amp; Code</h3><ul>
+        <li>MATLAB, Python, C++, Verilog</li>
+        <li>CNC G-code, Arduino</li>
+        <li>ARM, PIC, RISC-V, FPGA</li>
+        <li>Analog &amp; digital circuits: Multisim, Proteus</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     EXPERIENCE (taken from your CV — add dates in "when")
+     ========================================================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <div><span class="num">Background</span><h2>Experience</h2></div>
+    </div>
+    <div class="timeline">
+      <div class="job">
+        <div class="when">7 semesters</div>
+        <div>
+          <h3>Tutor: Mechatronic Systems Modeling &amp; Physics</h3>
+          <div class="org">Costa Rica Institute of Technology (ITCR)</div>
+          <ul>
+            <li>Taught interactive modeling classes to 150+ students over 3 semesters.</li>
+            <li>Tutored physics for 4 semesters, including 1 as a special-needs tutor.</li>
+            <li>Created content for virtual and in-person teaching.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">Student leadership</div>
+        <div>
+          <h3>Team lead, manufacturing projects</h3>
+          <div class="org">ITCR · Mechatronics Students Association</div>
+          <ul>
+            <li>Led a 12-person team from design through budgeting, manufacturing and assembly.</li>
+            <li>Coordinated budgets, timelines and teams on local and international projects.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">2023</div>
+        <div>
+          <h3>English–Spanish Interpreter</h3>
+          <div class="org">CyraCom</div>
+          <ul><li>Interpreted for medical emergencies, 911 calls, and banking and other services.</li></ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">Volunteer</div>
+        <div>
+          <h3>LEGO Robotics Instructor</h3>
+          <div class="org">Volunteering</div>
+          <ul><li>Taught LEGO robotics to kids aged 7–17.</li></ul>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:28px;color:var(--muted);font-size:15px">Languages: Spanish (native) · English (C1) · French (B2) · LESCO</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something.</h2>
+    <p>Open to internships, projects and collaborations.</p>
+    <div class="btns on-dark">
+      <a class="btn primary" href="mailto:marcoucr2@gmail.com">marcoucr2@gmail.com</a>
+    </div>
+  </div>
+</div>
+<footer>© <span id="year"></span> Marco Cambronero Villalobos</footer>
+
+<!-- Enlarged view for project media (filled in by the script) -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged project media">
+  <button class="ctl lb-x" type="button" aria-label="Close">×</button>
+  <button class="ctl lb-prev" type="button" aria-label="Previous">‹</button>
+  <div class="stage"></div>
+  <p class="lb-cap"></p>
+  <button class="ctl lb-next" type="button" aria-label="Next">›</button>
+</div>
+
+<script>
+/* =========================================================
+   3. SECTIONS — one entry = one section on the page.
+      To add a new section, copy a line and give it a new id.
+      Order here = order on the page.
+   ========================================================= */
+const SECTIONS = [
+  { id: "automation", title: "Automation",        intro: "PLCs, pneumatics and control systems." },
+  { id: "robotics",   title: "Robotics",          intro: "Robot design, programming and simulation." },
+  { id: "mechanical", title: "Mechanical Design", intro: "Mechanisms, structures and assemblies." },
+  { id: "cadcam",     title: "CAM & CAD",         intro: "SolidWorks and Fusion models, toolpaths and machined parts." },
+];
+
+/* =========================================================
+   4. PROJECTS — this is where most of your editing happens.
+
+   Each project is one { ... } block. Fields:
+     section : must match an id from SECTIONS above
+     title   : project name
+     text    : 1–3 sentences: what it does, your role, the result
+     media   : list of videos and pictures shown in the frame,
+               in order. They cycle automatically. Each can be:
+                 - an .mp4 / .webm file in your folder  (best: autoplays)
+                 - a YouTube link (normal or unlisted)   (autoplays)
+                 - a .jpg / .png / .webp picture
+                 - a Google Drive link to a PICTURE (share it as
+                   "Anyone with the link"). Drive videos won't play.
+               e.g. media: ["videos/arm.mp4", "images/arm.jpg",
+                            "https://youtu.be/XXXXXXXXXXX"]
+     vertical: true if the videos were filmed upright on a phone
+     badge   : optional highlight, e.g. "2nd place"
+     tags    : tools/skills used
+     link    : optional URL for more details (report, GitHub...)
+
+   The entries below are templates — replace the TODO text.
+   Put your files in folders next to index.html, e.g.
+   videos/arm.mp4 and images/arm.jpg.
+   ========================================================= */
+const PROJECTS = [
+  {
+    section: "automation",
+    title: "Reto Bushido: National Automation Competition",
+    text: "TODO: describe the challenge, what your team built and your role. Took 2nd place nationally.",
+    media: [],
+    vertical: false,
+    badge: "2nd place nationally",
+    tags: ["PLC", "Pneumatics", "Sensors"],
+    link: ""
+  },
+  {
+    section: "automation",
+    title: "TODO: Automation project title",
+    text: "TODO: short description.",
+    media: [],
+    tags: ["TIA Portal", "Electro-pneumatics"]
+  },
+  {
+    section: "robotics",
+    title: "TODO: Robotics project title",
+    text: "TODO: short description.",
+    media: [],
+    tags: ["RobotStudio", "RAPID"]
+  },
+  {
+    section: "mechanical",
+    title: "TODO: Mechanical design project title",
+    text: "TODO: e.g. the manufactured project you led with a 12-person team.",
+    media: [],
+    tags: ["SolidWorks", "Structural simulation"]
+  },
+  {
+    section: "cadcam",
+    title: "TODO: CAD/CAM project title",
+    text: "TODO: short description.",
+    media: [],
+    tags: ["Fusion CAM", "G-code"]
+  },
+];
+
+/* =========================================================
+   5. ENGINE — turns the lists above into the page.
+      You don't need to edit below this line, except:
+   ========================================================= */
+const SLIDE_SECONDS = 4;   // how long each picture stays before the next item
+
+{
+const ONLINE = /^https?:$/.test(location.protocol);   // false when opened by double-clicking the file
+const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches; // visitors who ask for no motion
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+// Work out what kind of media each entry is
+function parseMedia(u) {
+  u = String(u).trim(); let m;
+  if ((m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=|thumbnail\?id=)([\w-]+)/))) return { type: "drive", id: m[1] };
+  if (/youtu/.test(u) && (m = u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/))) return { type: "yt", id: m[1] };
+  if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u)) return { type: "video", src: u };
+  return { type: "img", src: u };
+}
+const mediaOf = p => (p.media && p.media.length ? p.media : [p.video, p.image]).filter(Boolean).map(parseMedia);
+
+// YouTube's player script, loaded only if a YouTube link is used
+let ytPromise;
+function loadYT() {
+  if (!ytPromise) ytPromise = new Promise((res, rej) => {
+    if (window.YT && YT.Player) return res();
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
+    const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+  return ytPromise;
+}
+
+// One slideshow inside one frame
+class Carousel {
+  constructor(box, items, big) {
+    this.box = box; this.items = items; this.big = big;
+    this.cur = 0; this.running = false; this.timer = 0; this.els = [];
+    this.slides = items.map(() => { const d = document.createElement("div"); d.className = "slide"; box.appendChild(d); return d; });
+    if (items.length > 1) {
+      this.dots = document.createElement("div"); this.dots.className = "dots";
+      this.dots.innerHTML = items.map((_, i) => `<button type="button" aria-label="Show item ${i + 1}"></button>`).join("");
+      this.dots.addEventListener("click", e => {
+        const b = e.target.closest("button"); if (!b) return;
+        e.stopPropagation(); this.go([...this.dots.children].indexOf(b));
+      });
+      box.appendChild(this.dots);
+    }
+    this.go(0, true);
+  }
+  load(i) {
+    if (this.els[i]) return this.els[i];
+    const it = this.items[i], slide = this.slides[i];
+    let el;
+    if (it.type === "img" || it.type === "drive") {
+      el = document.createElement("img"); el.alt = ""; el.decoding = "async";
+      el.src = it.type === "img" ? it.src : `https://drive.google.com/thumbnail?id=${encodeURIComponent(it.id)}&sz=w${this.big ? 2400 : 1600}`;
+    } else if (it.type === "video") {
+      el = document.createElement("video");
+      el.muted = !this.big; el.defaultMuted = !this.big; el.playsInline = true; el.controls = this.big;
+      el.preload = "metadata"; el.loop = this.items.length === 1; el.src = it.src;
+      el.addEventListener("ended", () => this.next());
+      el.addEventListener("error", () => { if (this.running && this.cur === i) this.later(1); });
+    } else if (!ONLINE) {
+      el = document.createElement("div"); el.className = "yt-note";
+      el.textContent = "YouTube videos play once the site is online (GitHub Pages), or when the page is opened with VS Code's Live Server. Opening the file directly doesn't work.";
+    } else {
+      el = { holder: document.createElement("div"), player: null };
+      slide.appendChild(el.holder); return (this.els[i] = el);
+    }
+    slide.appendChild(el); return (this.els[i] = el);
+  }
+  go(i, quiet) {
+    this.halt();
+    this.slides[this.cur].classList.remove("on");
+    this.cur = (i + this.items.length) % this.items.length;
+    this.slides[this.cur].classList.add("on");
+    const el = this.load(this.cur);
+    if (el instanceof HTMLVideoElement) { try { el.currentTime = 0; } catch (e) {} }
+    if (this.items.length > 1) this.load((this.cur + 1) % this.items.length); // get the next one ready
+    if (this.dots) [...this.dots.children].forEach((b, k) => b.classList.toggle("on", k === this.cur));
+    if (this.running && !quiet) this.play();
+  }
+  next() { if (this.items.length > 1) this.go(this.cur + 1); }
+  prev() { if (this.items.length > 1) this.go(this.cur - 1); }
+  later(sec = SLIDE_SECONDS) { clearTimeout(this.timer); if (this.items.length > 1) this.timer = setTimeout(() => this.next(), sec * 1000); }
+  start() { if (this.running) return; this.running = true; this.play(); }
+  stop() { this.running = false; this.halt(); }
+  halt() {
+    clearTimeout(this.timer);
+    const el = this.els[this.cur]; if (!el) return;
+    if (el instanceof HTMLVideoElement) el.pause();
+    else if (el.player && typeof el.player.pauseVideo === "function") el.player.pauseVideo();
+  }
+  play() {
+    const it = this.items[this.cur], el = this.load(this.cur);
+    if (it.type === "img" || it.type === "drive" || !ONLINE) return this.later();
+    if (it.type === "video") {
+      const p = el.play();
+      if (p) p.catch(() => {                               // browser refused sound: retry muted
+        if (!el.muted) { el.muted = true; el.play().catch(() => this.later()); } else this.later();
+      });
+      return;
+    }
+    if (el.player) { if (typeof el.player.playVideo === "function") el.player.playVideo(); return; }
+    const me = this.cur;
+    loadYT().then(() => {
+      if (el.player) return;
+      el.player = new YT.Player(el.holder, {
+        videoId: it.id, host: "https://www.youtube-nocookie.com",
+        playerVars: Object.assign({ autoplay: 1, mute: this.big ? 0 : 1, controls: this.big ? 1 : 0, playsinline: 1, rel: 0, modestbranding: 1 },
+          ONLINE ? { origin: location.origin } : {}),
+        events: {
+          onReady: e => { if (!this.big) e.target.mute(); if (this.running && this.cur === me) e.target.playVideo(); else e.target.pauseVideo(); },
+          onStateChange: e => { if (e.data === 0) { if (this.items.length > 1) this.next(); else e.target.playVideo(); } },
+          onError: () => { if (this.running && this.cur === me) this.later(1); }
+        }
+      });
+    }).catch(() => this.later());
+  }
+}
+
+// Build sections and cards
+function cardHTML(p, n) {
+  const has = mediaOf(p).length;
+  return `<article class="card">
+    <div class="media${p.vertical ? " vertical" : ""}" data-p="${n}" ${has ? `tabindex="0" role="button" aria-label="Enlarge media for ${esc(p.title)}"` : ""}>
+      ${has ? `<div class="shield"></div><span class="zoom"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5"/></svg></span>` : `<div class="empty">Video coming soon</div>`}
+    </div>
+    <div class="body">
+      ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}
+      <h3>${esc(p.title)}</h3>
+      <p>${esc(p.text)}</p>
+      ${p.link ? `<a class="more" href="${esc(p.link)}" target="_blank" rel="noopener">More details →</a>` : ""}
+      <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+    </div>
+  </article>`;
+}
+
+const main = document.getElementById("project-sections");
+const nav = document.getElementById("nav-links");
+SECTIONS.forEach((s, i) => {
+  const items = PROJECTS.map((p, n) => [p, n]).filter(([p]) => p.section === s.id);
+  main.insertAdjacentHTML("beforeend", `
+    <section id="${esc(s.id)}">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="num">${String(i + 1).padStart(2, "0")}</span><h2>${esc(s.title)}</h2></div>
+          <p>${esc(s.intro)}</p>
+        </div>
+        <div class="grid">${items.length ? items.map(([p, n]) => cardHTML(p, n)).join("") : `<p style="color:var(--muted)">Projects coming soon.</p>`}</div>
+      </div>
+    </section>`);
+  nav.insertAdjacentHTML("beforeend", `<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`);
+});
+nav.insertAdjacentHTML("beforeend", `<li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>`);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Start each slideshow when at least half its frame is on screen; pause it when it leaves
+const lb = document.getElementById("lb"), stage = lb.querySelector(".stage"), cap = lb.querySelector(".lb-cap");
+let lbCar = null, lastFocus = null;
+const cars = [];
+const seen = new IntersectionObserver(entries => entries.forEach(e => {
+  const c = e.target._car; c.visible = e.isIntersecting;
+  if (c.visible && !lbCar && !CALM) c.start(); else c.stop();
+}), { threshold: 0.5 });
+
+document.querySelectorAll(".card .media[data-p]").forEach(box => {
+  const p = PROJECTS[box.dataset.p], items = mediaOf(p);
+  if (!items.length) return;
+  const c = new Carousel(box, items, false);
+  box._car = c; cars.push(c); seen.observe(box);
+  const open = () => openLB(p, c.cur);
+  box.addEventListener("click", open);
+  box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+});
+
+// Enlarged view
+function openLB(p, start) {
+  cars.forEach(c => c.stop());
+  lastFocus = document.activeElement;
+  stage.innerHTML = "";
+  const box = document.createElement("div");
+  box.className = "media" + (p.vertical ? " vertical" : "");
+  stage.appendChild(box);
+  lbCar = new Carousel(box, mediaOf(p), true);
+  lbCar.go(start, true); lbCar.start();
+  cap.textContent = p.title;
+  lb.classList.toggle("single", lbCar.items.length < 2);
+  lb.classList.add("open"); document.body.style.overflow = "hidden";
+  lb.querySelector(".lb-x").focus();
+}
+function closeLB() {
+  if (!lbCar) return;
+  lbCar.stop(); lbCar = null; stage.innerHTML = "";
+  lb.classList.remove("open"); document.body.style.overflow = "";
+  cars.forEach(c => { if (c.visible && !CALM) c.start(); });
+  if (lastFocus) lastFocus.focus();
+}
+lb.querySelector(".lb-x").addEventListener("click", closeLB);
+lb.querySelector(".lb-prev").addEventListener("click", () => lbCar && lbCar.prev());
+lb.querySelector(".lb-next").addEventListener("click", () => lbCar && lbCar.next());
+lb.addEventListener("click", e => { if (e.target === lb || e.target === stage) closeLB(); });
+document.addEventListener("keydown", e => {
+  if (!lbCar) return;
+  if (e.key === "Escape") closeLB();
+  else if (e.key === "ArrowRight") lbCar.next();
+  else if (e.key === "ArrowLeft") lbCar.prev();
+});
+}
+</script>
+</body>
+</html>
