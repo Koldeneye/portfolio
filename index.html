@@ -286,6 +286,9 @@ footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,2
   </div>
 </section>
  
+<!-- Sections marked afterExperience: true (Art, Sports...) are placed here -->
+<div id="more-sections"></div>
+ 
 <!-- CONTACT -->
 <div class="contact" id="contact">
   <div class="wrap">
@@ -313,15 +316,17 @@ footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,2
    3. SECTIONS — one entry = one section on the page.
       To add a new section, copy a line and give it a new id.
       Order here = order on the page.
+      Add  afterExperience: true  to put a section after
+      Skills and Experience (e.g. Art, Sports).
    ========================================================= */
 const SECTIONS = [
   { id: "robotics",   title: "Robotics",          intro: "Robot design, programming and simulation." },
   { id: "automation", title: "Automation",        intro: "PLCs, pneumatics and control systems." },
   { id: "mechanical", title: "Mechanical Design", intro: "Mechanisms, structures and assemblies." },
   { id: "cadcam",     title: "CAM & CAD",         intro: "SolidWorks and Fusion models, toolpaths and machined parts." },
-  { id: "art",        title: "Art",               intro: "I am also an artist!" },
-  { id: "Sports",        title: "Sports",               intro: "I have a loving relationship with Handball, currently on hiatus so I can finish my studies; I cannot wait to go back!" },
-  { id: "end",        title: "If something here caught your eye, let's talk.",               intro: "Eager to collaborate on your projects." },
+  { id: "art",        title: "Art",               intro: "I am also an artist!", afterExperience: true },
+  { id: "Sports",        title: "Sports",               intro: "I have a loving relationship with Handball, currently on hiatus so I can finish my studies; I cannot wait to go back!", afterExperience: true },
+  { id: "end",        title: "If something here caught your eye, let's talk.",               intro: "Eager to collaborate on your projects.", afterExperience: true },
 ];
  
 /* =========================================================
@@ -473,22 +478,6 @@ function parseMedia(u) {
   if (/youtu/.test(u) && (m = u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/))) return { type: "yt", id: m[1] };
   if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u)) return { type: "video", src: u };
   return { type: "img", src: u };
-}
-const mediaOf = p => (p.media && p.media.length ? p.media : [p.video, p.image]).filter(Boolean).map(parseMedia);
- 
-// YouTube's player script, loaded only if a YouTube link is used
-let ytPromise;
-function loadYT() {
-  if (!ytPromise) ytPromise = new Promise((res, rej) => {
-    if (window.YT && YT.Player) return res();
-    const prev = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
-    const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = rej;
-    document.head.appendChild(s);
-  });
-  return ytPromise;
-}
- 
 // One slideshow inside one frame
 class Carousel {
   constructor(box, items, big) {
@@ -598,9 +587,11 @@ function cardHTML(p, n) {
  
 const main = document.getElementById("project-sections");
 const nav = document.getElementById("nav-links");
+const more = document.getElementById("more-sections");
+const laterLinks = [];
 SECTIONS.forEach((s, i) => {
   const items = PROJECTS.map((p, n) => [p, n]).filter(([p]) => p.section === s.id);
-  main.insertAdjacentHTML("beforeend", `
+  (s.afterExperience ? more : main).insertAdjacentHTML("beforeend", `
     <section id="${esc(s.id)}">
       <div class="wrap">
         <div class="section-head">
@@ -610,9 +601,10 @@ SECTIONS.forEach((s, i) => {
         <div class="grid">${items.length ? items.map(([p, n]) => cardHTML(p, n)).join("") : `<p style="color:var(--muted)">Projects coming soon.</p>`}</div>
       </div>
     </section>`);
-  nav.insertAdjacentHTML("beforeend", `<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`);
+  const link = `<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`;
+  if (s.afterExperience) laterLinks.push(link); else nav.insertAdjacentHTML("beforeend", link);
 });
-nav.insertAdjacentHTML("beforeend", `<li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>`);
+nav.insertAdjacentHTML("beforeend", `<li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li>` + laterLinks.join("") + `<li><a href="#contact">Contact</a></li>`);
 document.getElementById("year").textContent = new Date().getFullYear();
  
 // Start each slideshow when at least half its frame is on screen; pause it when it leaves
