@@ -320,6 +320,7 @@ const SECTIONS = [
   { id: "mechanical", title: "Mechanical Design", intro: "Mechanisms, structures and assemblies." },
   { id: "cadcam",     title: "CAM & CAD",         intro: "SolidWorks and Fusion models, toolpaths and machined parts." },
   { id: "art",        title: "Art",               intro: "My work as an artist." },
+  { id: "Sports",        title: "Sports",               intro: "I have a loving relationship with Handball, currently on hiatus so I can finish my studies; I cannot wait to go back!" },
 ];
  
 /* =========================================================
@@ -353,46 +354,49 @@ const PROJECTS = [
   {
     section: "robotics",
     title: "SCARA pipetting arm ",
-    text: "Bot meant to aid in the pipetting of reactant for lab studies",
+    text: "Bot meant to aid in the pipetting of reactants for lab studies",
     media: ["robo1.mp4"],
+    collaborators: ["Jose Luis Piedra Lopez", "Pablo Andrés Hidalgo Hernández"],
     tags: ["RobotStudio", "RAPID"]
   },
   {
     section: "robotics",
     title: "Fully autonomous exploration robot",
-    text: "A full 2 microcontroller, 1 microprocessor, a lidar turrent and vision control integration, meant to follow a graph map, avoid obstacles and head towards orange cone gates and finally park itself in fornt of an ArUco code.",
-    media: ["robo2.mp4", "robo22.mp4", "robo23.mp4", "explora.jpg"],
-    tags: ["Vision Control", "Mobile robotics", "RaspBerry", "Esp32", "Teensy"]
+    text: "A full 2 microcontroller, 1 microprocessor, a lidar turret and vision control integration, meant to follow a graph map, avoid obstacles and head towards orange cone gates and finally park itself in fornt of an ArUco code.",
+    media: ["robo2.mp4", "robo22.mp4", "robo23.mp4", "explora.jpg"],   
+    collaborators: ["Jose Luis Piedra Lopez", "Sebastián Vargas Castresana"],
+    tags: ["Vision Control", "Mobile robotics", "Raspberry", "Esp32", "Teensy"]
   },
   {
     section: "robotics",
-    title: "Self leveling arm (named \"Little Butler\")",
-    text: "Part of a food delivery robot prototype, this arm implements a Matlab instance control for a highly asymmetric plant, and was completely developed from scratch.",
+    title: "Self-leveling arm (named \"Little Butler\")",
+    text: "Part of a food delivery robot prototype, this arm implements a MATLAB instance control for a highly asymmetric plant, and was completely developed from scratch.",
     media: [ "Mayord2.mp4", "MayordAgua.mp4", "Mayord1.mp4","mayordomito.jpg"],
     vertical: false,
-    tags: ["Sensors", "IMUs", "RaspBerry", "Arduino", "Matlab"]
+    tags: ["Sensors", "IMUs", "Raspberry", "Arduino", "Matlab"]
   },
   {
     section: "robotics",
     title: "Line follower",
-    text: "This line follower implemented a couple extra functions besides the line following, it preformed dferent actions at diferent line colours and took a different turn based on front wall proximity.",
+    text: "This line follower implemented a couple of extra functions besides the line following, it performed different actions at different line colours and took a different turn based on front wall proximity.",
     media: ["Micros stabilized.mp4"],
-    tags: ["Vision Control", "Mobile robotics", "RaspBerry", "Esp32", "Teensy"]
+    tags: ["Vision Control", "Mobile robotics", "Raspberry", "Esp32", "Teensy"]
   },
   {
     section: "automation",
     title: "Reto Bushido by Dansar Industries",
-    text: "A high performance competition of pneumatic circiut and PLC problems",
+    text: "A high-performance competition of pneumatic circuit and PLC problems",
     media: ["bushido.jpg"],
     vertical: false,
-    badge: "2nd place nationally",
+    badge: "2nd place nationally",   
+    collaborators: ["Pablo Portugues", "Joshua Alarcón"],
     tags: ["PLC", "Pneumatics", "Sensors"],
     link: ""
   },
   {
     section: "automation",
     title: "Automation of processes",
-    text: "Full automation of manufacturing and assembling processes, developed in simulated enviroments.",
+    text: "Full automation of manufacturing and assembly processes, developed in simulated environments.",
     media: ["Auto.mp4", "PLC.mp4"],
     vertical: false,
     tags: ["PLC", "Pneumatics", "TIA Portal", "Omron", "Festo"],
@@ -410,7 +414,7 @@ const PROJECTS = [
   {
     section: "mechanical",
     title: "Homemade Stirling Engine",
-    text: "This stirling engine made of recycled and refurbished parts, posed a significant manufcature and hands-on challenge, precision was key.",
+    text: "This Stirling engine made of recycled and refurbished parts posed a significant manufacturing and hands-on challenge, precision was key.",
     media: ["Stirling.mp4"],
     vertical: false,
     tags: ["Thermodynamics", "External combustion engine"]
@@ -420,12 +424,20 @@ const PROJECTS = [
     title: "Alunminum SCARA arm manufacture",
     text: "A full design, manufacture and assembling challenge, that implemented mills, lathes and a CNC Router to excecute. It was verified through non-linear static analysis simulations",
     media: ["fullAm.png", "Extended plates.png", "metal plates clean.jpg", "static.png", "static2.png", "FULL.png", "base.jpeg", "rolPAR.png", "PINNON.png"],
-    tags: ["CSWP","Fusion CAM", "G-code", "UGS", "Non-linear static analysis"]
+    tags: ["CSWP", "Fusion CAM", "G-code", "UGS", "Non-linear static analysis"]
   },
   {
     section: "art",
-    title: "TODO: Artwork title",
-    text: "TODO: short description.",
+    title: "Choir singer and guitar player.",
+    text: "I have invested much of my free time into music and have been fortunate enough to experience it on an international scale.",
+    media: [],
+    collaborators: ["Coro Kemb'ix"],
+    tags: []
+  },
+  {
+    section: "Sports",
+    title: "Handball player",
+    text: "Played for 8 years, and with multiple first division tournaments and ",
     media: [],
     tags: []
   },
