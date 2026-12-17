@@ -143,6 +143,7 @@ section { padding: 72px 0; border-bottom: 1px solid var(--line); }
 .job ul { padding-left: 18px; color: var(--muted); font-size: 15px; }
 
 /* Contact / footer */
+.contact .me { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; object-position: center top; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,.25); margin: 0 auto 24px; display: block; }
 .contact { text-align: center; padding: 80px 0; background: var(--accent); color: var(--on-accent); border-top-left-radius: 56px; }
 .contact h2 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; text-transform: uppercase; margin-bottom: 12px; }
 .contact p { color: rgba(255,255,255,.85); margin-bottom: 28px; }
@@ -285,6 +286,7 @@ footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,2
 <!-- CONTACT -->
 <div class="contact" id="contact">
   <div class="wrap">
+    <img class="me" src="Profile.jpg" alt="Marco Cambronero Villalobos">   <!-- ← add this line -->
     <h2>Let's build something.</h2>
     <p>Open to internships, projects and collaborations.</p>
     <div class="btns on-dark">
@@ -361,7 +363,7 @@ const PROJECTS = [
     title: "Self leveling arm (named \"Little Butler\")",
     text: "Part of a food delivery robot prototype, this arm implements a Matlab instance control for a highly asymmetric plant, and was completely developed from scratch.",
     media: [ "Mayord2.mp4", "MayordAgua.mp4", "Mayord1.mp4","mayordomito.jpg"],
-    vertical: true,
+    vertical: false,
     tags: ["Sensors", "IMUs", "RaspBerry", "Arduino", "Matlab"]
   },
   {
@@ -404,7 +406,7 @@ const PROJECTS = [
     title: "Homemade Stirling Engine",
     text: "This stirling engine made of recycled and refurbished parts, posed a significant manufcature and hands-on challenge, precision was key.",
     media: ["Stirling.mp4"],
-    vertical: true,
+    vertical: false,
     tags: ["Thermodynamics", "External combustion engine"]
   },
   {
