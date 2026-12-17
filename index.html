@@ -478,6 +478,22 @@ function parseMedia(u) {
   if (/youtu/.test(u) && (m = u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/)([\w-]{11})/))) return { type: "yt", id: m[1] };
   if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(u)) return { type: "video", src: u };
   return { type: "img", src: u };
+}
+const mediaOf = p => (p.media && p.media.length ? p.media : [p.video, p.image]).filter(Boolean).map(parseMedia);
+
+// YouTube's player script, loaded only if a YouTube link is used
+let ytPromise;
+function loadYT() {
+  if (!ytPromise) ytPromise = new Promise((res, rej) => {
+    if (window.YT && YT.Player) return res();
+    const prev = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => { if (prev) prev(); res(); };
+    const s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api"; s.onerror = rej;
+    document.head.appendChild(s);
+  });
+  return ytPromise;
+}
+
 // One slideshow inside one frame
 class Carousel {
   constructor(box, items, big) {
