@@ -7,12 +7,12 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Marco Cambronero — Mechatronics Engineering Portfolio</title>
 <meta name="description" content="Portfolio of Marco Cambronero, Mechatronics Engineering student at ITCR: automation, robotics, mechanical design and CAD/CAM projects.">
-
+ 
 <!-- Free Google Fonts. Delete these 3 lines to use system fonts instead. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-
+ 
 <style>
 /* =========================================================
    1. THEME — change colors and fonts  here gg
@@ -33,7 +33,7 @@
   --font-head: "Montserrat", var(--font-body);
   --max:       1120px;    /* max page width             */
 }
-
+ 
 /* =========================================================
    2. BASE LAYOUT (you rarely need to touch this)
    ========================================================= */
@@ -44,7 +44,7 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 h1, h2, h3 { font-family: var(--font-head); line-height: 1.15; letter-spacing: -0.01em; }
-
+ 
 /* Top navigation */
 nav { position: sticky; top: 0; z-index: 10; background: var(--accent); }
 nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
@@ -52,7 +52,7 @@ nav .brand { font-family: var(--font-head); font-weight: 800; color: var(--on-ac
 nav ul { display: flex; gap: 20px; list-style: none; overflow-x: auto; }
 nav ul a { color: rgba(255,255,255,.78); font-size: 14px; font-weight: 500; white-space: nowrap; }
 nav ul a:hover { color: #fff; text-decoration: none; }
-
+ 
 /* Hero */
 .hero { padding: 64px 0 64px; background: var(--accent); color: var(--on-accent); border-bottom-right-radius: 56px; border-bottom-left-radius: 0; }
 .hero .eyebrow { font-size: 15px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.9); margin-top: 14px; margin-bottom: 20px; }
@@ -68,7 +68,7 @@ nav ul a:hover { color: #fff; text-decoration: none; }
 .highlights { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 44px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.25); }
 .highlights div strong { display: block; font-family: var(--font-head); font-size: 22px; }
 .highlights div span { font-size: 14px; color: rgba(255,255,255,.8); }
-
+ 
 /* Sections */
 section { padding: 72px 0; border-bottom: 1px solid var(--line); }
 .section-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
@@ -76,7 +76,7 @@ section { padding: 72px 0; border-bottom: 1px solid var(--line); }
 .section-head h2::before { content: "•"; margin-right: 12px; }
 .section-head p { color: var(--muted); max-width: 520px; }
 .num { font-family: var(--font-head); color: var(--muted); font-size: 13px; font-weight: 600; display: block; margin-bottom: 6px; letter-spacing: .08em; }
-
+ 
 /* Project cards */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
@@ -98,7 +98,7 @@ section { padding: 72px 0; border-bottom: 1px solid var(--line); }
 .dots button { width: 22px; height: 22px; border: 0; padding: 0; background: none; cursor: pointer; display: grid; place-items: center; }
 .dots button::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.5); box-shadow: 0 0 3px rgba(0,0,0,.5); }
 .dots button.on::after { background: #fff; }
-
+ 
 /* Enlarged view (opens when a frame is clicked) */
 .lb { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 60px 72px 28px; background: #160406; }
 .lb.open { display: flex; }
@@ -126,13 +126,16 @@ section { padding: 72px 0; border-bottom: 1px solid var(--line); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
 .tag { font-size: 12px; font-weight: 600; color: var(--accent-dk); background: var(--accent-bg); padding: 3px 10px; border-radius: 999px; }
 .card .more { font-size: 14px; font-weight: 500; }
-
+.collab summary { display: inline-block; cursor: pointer; list-style: none; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.collab summary::-webkit-details-marker { display: none; }
+.collab-pop { margin-top: 8px; padding: 10px 14px; background: var(--accent-bg); border-radius: 8px; font-size: 14px; color: var(--text); }
+ 
 /* Skills */
 .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
 .skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 22px 22px; overflow: hidden; }
 .skill h3 { font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; color: var(--on-accent); background: var(--accent); margin: 0 -22px 16px; padding: 12px 22px; }
 .skill ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--muted); }
-
+ 
 /* Experience */
 .timeline { display: flex; flex-direction: column; }
 .job { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
@@ -141,7 +144,7 @@ section { padding: 72px 0; border-bottom: 1px solid var(--line); }
 .job h3 { font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .02em; background: var(--accent-bg); padding: 8px 14px; margin-bottom: 8px; }
 .job .org { color: var(--accent); font-size: 14px; font-weight: 500; margin-bottom: 8px; }
 .job ul { padding-left: 18px; color: var(--muted); font-size: 15px; }
-
+ 
 /* Contact / footer */
 .contact .me { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; object-position: center top; border: 4px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,.25); margin: 0 auto 24px; display: block; }
 .contact { text-align: center; padding: 80px 0; background: var(--accent); color: var(--on-accent); border-top-left-radius: 56px; }
@@ -149,7 +152,7 @@ section { padding: 72px 0; border-bottom: 1px solid var(--line); }
 .contact p { color: rgba(255,255,255,.85); margin-bottom: 28px; }
 .contact .btns { justify-content: center; }
 footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,255,255,.75); background: var(--accent); }
-
+ 
 @media (max-width: 700px) {
   .job { grid-template-columns: 1fr; gap: 4px; }
   nav ul { gap: 14px; }
@@ -158,7 +161,7 @@ footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,2
 </style>
 </head>
 <body>
-
+ 
 <!-- Navigation: links are added automatically for each project section -->
 <nav>
   <div class="wrap">
@@ -166,7 +169,7 @@ footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,2
     <ul id="nav-links"></ul>
   </div>
 </nav>
-
+ 
 <!-- =========================================================
      HERO — edit your intro text here
      ========================================================= -->
@@ -188,10 +191,10 @@ footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,2
     </div>
   </div>
 </header>
-
+ 
 <!-- Project sections are generated here from the PROJECTS list below -->
 <main id="project-sections"></main>
-
+ 
 <!-- =========================================================
      SKILLS (taken from your CV — edit freely)
      ========================================================= -->
@@ -229,7 +232,7 @@ footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,2
     </div>
   </div>
 </section>
-
+ 
 <!-- =========================================================
      EXPERIENCE (taken from your CV — add dates in "when")
      ========================================================= -->
@@ -282,7 +285,7 @@ footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,2
     <p style="margin-top:28px;color:var(--muted);font-size:15px">Languages: Spanish (native) · English (C1) · French (B2) · LESCO</p>
   </div>
 </section>
-
+ 
 <!-- CONTACT -->
 <div class="contact" id="contact">
   <div class="wrap">
@@ -295,7 +298,7 @@ footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,2
   </div>
 </div>
 <footer>© <span id="year"></span> Marco Cambronero Villalobos</footer>
-
+ 
 <!-- Enlarged view for project media (filled in by the script) -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged project media">
   <button class="ctl lb-x" type="button" aria-label="Close">×</button>
@@ -304,7 +307,7 @@ footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,2
   <p class="lb-cap"></p>
   <button class="ctl lb-next" type="button" aria-label="Next">›</button>
 </div>
-
+ 
 <script>
 /* =========================================================
    3. SECTIONS — one entry = one section on the page.
@@ -316,11 +319,12 @@ const SECTIONS = [
   { id: "automation", title: "Automation",        intro: "PLCs, pneumatics and control systems." },
   { id: "mechanical", title: "Mechanical Design", intro: "Mechanisms, structures and assemblies." },
   { id: "cadcam",     title: "CAM & CAD",         intro: "SolidWorks and Fusion models, toolpaths and machined parts." },
+  { id: "art",        title: "Art",               intro: "My work as an artist." },
 ];
-
+ 
 /* =========================================================
    4. PROJECTS — this is where most of your editing happens.
-
+ 
    Each project is one { ... } block. Fields:
      section : must match an id from SECTIONS above
      title   : project name
@@ -338,7 +342,9 @@ const SECTIONS = [
      badge   : optional highlight, e.g. "2nd place"
      tags    : tools/skills used
      link    : optional URL for more details (report, GitHub...)
-
+     collaborators: optional list of names, e.g. ["Ana Mora", "Luis Soto"].
+               Adds a small "Collaborators" link that shows them.
+ 
    The entries below are templates — replace the TODO text.
    Put your files in folders next to index.html, e.g.
    videos/arm.mp4 and images/arm.jpg.
@@ -416,19 +422,26 @@ const PROJECTS = [
     media: ["fullAm.png", "Extended plates.png", "metal plates clean.jpg", "static.png", "static2.png", "FULL.png", "base.jpeg", "rolPAR.png", "PINNON.png"],
     tags: ["CSWP","Fusion CAM", "G-code", "UGS", "Non-linear static analysis"]
   },
+  {
+    section: "art",
+    title: "TODO: Artwork title",
+    text: "TODO: short description.",
+    media: [],
+    tags: []
+  },
 ];
-
+ 
 /* =========================================================
    5. ENGINE — turns the lists above into the page.
       You don't need to edit below this line, except:
    ========================================================= */
 const SLIDE_SECONDS = 4;   // how long each picture stays before the next item
-
+ 
 {
 const ONLINE = /^https?:$/.test(location.protocol);   // false when opened by double-clicking the file
 const CALM = matchMedia("(prefers-reduced-motion: reduce)").matches; // visitors who ask for no motion
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-
+ 
 // Work out what kind of media each entry is
 function parseMedia(u) {
   u = String(u).trim(); let m;
@@ -438,7 +451,7 @@ function parseMedia(u) {
   return { type: "img", src: u };
 }
 const mediaOf = p => (p.media && p.media.length ? p.media : [p.video, p.image]).filter(Boolean).map(parseMedia);
-
+ 
 // YouTube's player script, loaded only if a YouTube link is used
 let ytPromise;
 function loadYT() {
@@ -451,7 +464,7 @@ function loadYT() {
   });
   return ytPromise;
 }
-
+ 
 // One slideshow inside one frame
 class Carousel {
   constructor(box, items, big) {
@@ -540,7 +553,7 @@ class Carousel {
     }).catch(() => this.later());
   }
 }
-
+ 
 // Build sections and cards
 function cardHTML(p, n) {
   const has = mediaOf(p).length;
@@ -552,12 +565,13 @@ function cardHTML(p, n) {
       ${p.badge ? `<span class="badge">${esc(p.badge)}</span>` : ""}
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.text)}</p>
+      ${p.collaborators && p.collaborators.length ? `<details class="collab"><summary>Collaborators</summary><div class="collab-pop">${p.collaborators.map(esc).join("<br>")}</div></details>` : ""}
       ${p.link ? `<a class="more" href="${esc(p.link)}" target="_blank" rel="noopener">More details →</a>` : ""}
       <div class="tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
     </div>
   </article>`;
 }
-
+ 
 const main = document.getElementById("project-sections");
 const nav = document.getElementById("nav-links");
 SECTIONS.forEach((s, i) => {
@@ -576,7 +590,7 @@ SECTIONS.forEach((s, i) => {
 });
 nav.insertAdjacentHTML("beforeend", `<li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>`);
 document.getElementById("year").textContent = new Date().getFullYear();
-
+ 
 // Start each slideshow when at least half its frame is on screen; pause it when it leaves
 const lb = document.getElementById("lb"), stage = lb.querySelector(".stage"), cap = lb.querySelector(".lb-cap");
 let lbCar = null, lastFocus = null;
@@ -585,7 +599,7 @@ const seen = new IntersectionObserver(entries => entries.forEach(e => {
   const c = e.target._car; c.visible = e.isIntersecting;
   if (c.visible && !lbCar && !CALM) c.start(); else c.stop();
 }), { threshold: 0.5 });
-
+ 
 document.querySelectorAll(".card .media[data-p]").forEach(box => {
   const p = PROJECTS[box.dataset.p], items = mediaOf(p);
   if (!items.length) return;
@@ -595,7 +609,7 @@ document.querySelectorAll(".card .media[data-p]").forEach(box => {
   box.addEventListener("click", open);
   box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
 });
-
+ 
 // Enlarged view
 function openLB(p, start) {
   cars.forEach(c => c.stop());
