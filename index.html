@@ -310,8 +310,8 @@ footer { padding: 24px 0; text-align: center; font-size: 13px; color: rgba(255,2
       Order here = order on the page.
    ========================================================= */
 const SECTIONS = [
-  { id: "automation", title: "Automation",        intro: "PLCs, pneumatics and control systems." },
   { id: "robotics",   title: "Robotics",          intro: "Robot design, programming and simulation." },
+  { id: "automation", title: "Automation",        intro: "PLCs, pneumatics and control systems." },
   { id: "mechanical", title: "Mechanical Design", intro: "Mechanisms, structures and assemblies." },
   { id: "cadcam",     title: "CAM & CAD",         intro: "SolidWorks and Fusion models, toolpaths and machined parts." },
 ];
@@ -345,21 +345,31 @@ const PROJECTS = [
   {
     section: "robotics",
     title: "SCARA pipetting arm ",
-    text: "Bot meant to aid in the pipetting of lab samples",
+    text: "Bot meant to aid in the pipetting of reactant for lab studies",
     media: ["robo1.mp4"],
     tags: ["RobotStudio", "RAPID"]
   },
   {
     section: "robotics",
-    title: "TODO: Robotics project title",
-    text: "TODO: short description.",
-    media: [],
-    tags: ["RobotStudio", "RAPID"]
+    title: "Fully autonomous exploration robot",
+    text: "A full 2 microcontroller, 1 microprocessor, a lidar turrent and vision control integration, meant to follow a graph map, avoid obstacles and head towards orange cone gates and finally park itself in fornt of an ArUco code.",
+    media: ["robo2.mp4", "robo22.mp4", "robo23.mp4", "explora.jpg"],
+    tags: ["Vision Control", "Mobile robotics", "RaspBerry", "Esp32", "Teensy"]
   },
   {
     section: "automation",
-    title: "Reto Bushido: National Automation Competition",
-    text: "TODO: describe the challenge, what your team built and your role. Took 2nd place nationally.",
+    title: "Reto Bushido by Dnasar Industries",
+    text: "A high performance competition of pneumatic circiut and PLC problems",
+    media: ["bushido"],
+    vertical: false,
+    badge: "2nd place nationally",
+    tags: ["PLC", "Pneumatics", "Sensors"],
+    link: ""
+  },
+  {
+    section: "automation",
+    title: "Automation of processes",
+    text: "Full automation of manufacturing and assembling processes, developed in simulated enviroments.",
     media: [],
     vertical: false,
     badge: "2nd place nationally",
