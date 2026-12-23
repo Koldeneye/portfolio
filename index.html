@@ -83,6 +83,7 @@ section { padding: 72px 0; border-bottom: 1px solid var(--line); }
 /* Media frame = slideshow of videos and pictures */
 .media { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #1a1012; overflow: hidden; cursor: zoom-in; }
 .media.vertical { aspect-ratio: 4 / 5; }
+.card .media { touch-action: pan-y; }   /* sideways finger swipes change the slide */
 .media .empty { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255,255,255,.6); font-size: 14px; cursor: default; }
 .media:has(.empty) { cursor: default; }
 .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; }
@@ -480,7 +481,7 @@ function parseMedia(u) {
   return { type: "img", src: u };
 }
 const mediaOf = p => (p.media && p.media.length ? p.media : [p.video, p.image]).filter(Boolean).map(parseMedia);
-
+ 
 // YouTube's player script, loaded only if a YouTube link is used
 let ytPromise;
 function loadYT() {
@@ -493,7 +494,7 @@ function loadYT() {
   });
   return ytPromise;
 }
-
+ 
 // One slideshow inside one frame
 class Carousel {
   constructor(box, items, big) {
@@ -509,6 +510,15 @@ class Carousel {
       });
       box.appendChild(this.dots);
     }
+    if (items.length > 1 && !big) {   // phones: swipe left/right on the frame to change item
+      let x0 = null, y0 = 0;
+      box.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      box.addEventListener("touchend", e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { this.swiped = Date.now(); if (dx < 0) this.next(); else this.prev(); }
+      }, { passive: true });
+    }
     this.go(0, true);
   }
   load(i) {
@@ -520,8 +530,9 @@ class Carousel {
       el.src = it.type === "img" ? it.src : `https://drive.google.com/thumbnail?id=${encodeURIComponent(it.id)}&sz=w${this.big ? 2400 : 1600}`;
     } else if (it.type === "video") {
       el = document.createElement("video");
-      el.muted = !this.big; el.defaultMuted = !this.big; el.playsInline = true; el.controls = this.big;
+      el.muted = true; el.defaultMuted = true; el.playsInline = true; el.controls = this.big;   // always muted
       el.preload = "metadata"; el.loop = this.items.length === 1; el.src = it.src;
+      el.addEventListener("volumechange", () => { if (!el.muted) el.muted = true; });   // no sound, even from the controls
       el.addEventListener("ended", () => this.next());
       el.addEventListener("error", () => { if (this.running && this.cur === i) this.later(1); });
     } else if (!ONLINE) {
@@ -571,11 +582,11 @@ class Carousel {
       if (el.player) return;
       el.player = new YT.Player(el.holder, {
         videoId: it.id, host: "https://www.youtube-nocookie.com",
-        playerVars: Object.assign({ autoplay: 1, mute: this.big ? 0 : 1, controls: this.big ? 1 : 0, playsinline: 1, rel: 0, modestbranding: 1 },
+        playerVars: Object.assign({ autoplay: 1, mute: 1, controls: this.big ? 1 : 0, playsinline: 1, rel: 0, modestbranding: 1 },
           ONLINE ? { origin: location.origin } : {}),
         events: {
-          onReady: e => { if (!this.big) e.target.mute(); if (this.running && this.cur === me) e.target.playVideo(); else e.target.pauseVideo(); },
-          onStateChange: e => { if (e.data === 0) { if (this.items.length > 1) this.next(); else e.target.playVideo(); } },
+          onReady: e => { e.target.mute(); if (this.running && this.cur === me) e.target.playVideo(); else e.target.pauseVideo(); },
+          onStateChange: e => { e.target.mute(); if (e.data === 0) { if (this.items.length > 1) this.next(); else e.target.playVideo(); } },
           onError: () => { if (this.running && this.cur === me) this.later(1); }
         }
       });
@@ -637,7 +648,7 @@ document.querySelectorAll(".card .media[data-p]").forEach(box => {
   if (!items.length) return;
   const c = new Carousel(box, items, false);
   box._car = c; cars.push(c); seen.observe(box);
-  const open = () => openLB(p, c.cur);
+  const open = () => { if (c.swiped && Date.now() - c.swiped < 600) return; openLB(p, c.cur); };   // a swipe is not a click
   box.addEventListener("click", open);
   box.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
 });
